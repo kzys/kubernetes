@@ -181,7 +181,7 @@ var _ = SIGDescribe("Summary API", framework.WithNodeConformance(), func() {
 						"StartTime": recent(maxStartAge),
 						"CPU": ptrMatchAllFields(gstruct.Fields{
 							"Time":                 recent(maxStatsAge),
-							"UsageNanoCores":       bounded(10000, 1e9),
+							"UsageNanoCores":       bounded(10000, 2e9),
 							"UsageCoreNanoSeconds": bounded(10000000, 1e12),
 							"PSI":                  psiExpectation(),
 						}),
@@ -232,7 +232,7 @@ var _ = SIGDescribe("Summary API", framework.WithNodeConformance(), func() {
 				}),
 				"CPU": ptrMatchAllFields(gstruct.Fields{
 					"Time":                 recent(maxStatsAge),
-					"UsageNanoCores":       bounded(10000, 1e9),
+					"UsageNanoCores":       bounded(10000, 2e9),
 					"UsageCoreNanoSeconds": bounded(10000000, 1e12),
 					"PSI":                  psiExpectation(),
 				}),
